@@ -1,0 +1,635 @@
+/* Recipes Container */
+.recipes-container {
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header */
+.recipes-header {
+  margin-bottom: 40px;
+}
+
+.header-content h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.header-content .subtitle {
+  font-size: var(--font-size-h5);
+  color: var(--color-text-secondary);
+}
+
+/* Recipes List */
+.recipes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Recipe Card */
+.recipe-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  height: 200px;
+}
+
+.recipe-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.recipe-image {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.recipe-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+}
+
+.recipe-content {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Recipe Header */
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.recipe-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  flex: 1;
+}
+
+.recipe-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #f59e0b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.recipe-rating i {
+  font-size: 18px;
+}
+
+/* Recipe Meta */
+.recipe-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.meta-item i {
+  font-size: 16px;
+}
+
+.meta-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.06);
+}
+
+.meta-badge.easy {
+  background: linear-gradient(135deg,#b7f0d0 0%, #66d19a 100%);
+  color: #084c2e;
+}
+
+.meta-badge.medium {
+  background: linear-gradient(135deg,#ffe7a8 0%, #ffb86b 100%);
+  color: #663d0f;
+}
+
+.meta-badge.hard {
+  background: linear-gradient(135deg,#ffd6d6 0%, #ff9b9b 100%);
+  color: #6b1212;
+}
+
+/* Slight hover to make badges interactive */
+.meta-badge:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(99,102,241,0.08); }
+
+/* Recipe Tags */
+.recipe-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #3a4661;
+  background: linear-gradient(180deg,#ffffff,#f6f8ff);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e6e9f2;
+  box-shadow: 0 6px 14px rgba(79,111,224,0.04);
+}
+
+.tag-label i {
+  color: #f59e0b;
+  font-size: 14px;
+}
+
+.tag-difficulty {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tag-difficulty.easy {
+  background: linear-gradient(135deg, #a8d5ba 0%, #7ec89f 100%);
+  color: #ffffff;
+}
+
+.tag-difficulty.medium {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+}
+
+/* Recipe Actions */
+.recipe-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-view {
+  flex: 1;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #a4b5d8 0%, #8b9fc4 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-view:hover {
+  background: linear-gradient(135deg, #8b9fc4 0%, #7a8eb3 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(164, 181, 216, 0.4);
+}
+
+.btn-favorite {
+  width: 48px;
+  height: 48px;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #6b7280;
+  font-size: 20px;
+}
+
+.btn-favorite:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.btn-favorite.active {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.btn-favorite.active i::before {
+  content: "\f004"; /* fas fa-heart */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .recipes-container {
+    padding: 20px;
+  }
+
+  .recipe-card {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .recipe-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .recipe-image img {
+    border-radius: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .recipe-meta {
+    flex-wrap: wrap;
+  }
+
+  .recipe-actions {
+    flex-direction: column;
+  }
+
+  .btn-view {
+    width: 100%;
+  }
+
+  .btn-favorite {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content h1 {
+    font-size: 24px;
+  }
+
+  .recipe-title {
+    font-size: 18px;
+  }
+}
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem auto;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  width: fit-content;
+}
+
+.pagination-info {
+  font-size: 0.95rem;
+  color: #444;
+  background: #f6f7fb;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #e0e3ec;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.02);
+}
+
+.pagination-btn {
+  background-color: #8a9efc;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.6rem 1.3rem;
+  border-radius: 10px;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border: none;
+  outline: none;
+}
+.pagination-btn:focus,
+.pagination-btn:active {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(138, 158, 252, 0.2); /* halo suave, sin borde fuerte */
+}
+.pagination-btn:hover {
+  background-color: #7385f6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.pagination-button:hover {
+  background-color: #5865d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.pagination-info {
+  color: #555;
+  font-size: 0.95rem;
+  background: #f5f7fb;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #e1e5f2;
+}
+
+/* Filters panel (hidden behind magnifier button) */
+.header-actions {
+  margin-left: 16px;
+  display: flex;
+  align-items: center;
+  position: relative; /* para posicionar el panel absoluto respecto a este contenedor */
+}
+/* Especificidad mayor para asegurar que los estilos se apliquen sobre resets globales */
+.recipes-container .header-actions .filters-toggle-btn {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #a4b5d8 0%, #8b9fc4 100%) !important;
+  color: #fff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 12px rgba(138, 158, 252, 0.2) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+.recipes-container .header-actions .filters-toggle-btn:hover {
+  transform: translateY(-2px) !important;
+}
+
+.recipes-container .filters-panel {
+  /* position will be computed by JS so it can open to the right of the button.
+     Use fixed positioning to avoid parent container clipping. On small screens
+     media query will override to static/full-width. */
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 520px !important;
+  max-width: calc(100vw - 48px) !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
+  transform-origin: left top !important;
+  opacity: 0 !important;
+  transform: translateX(8px) scale(0.98) !important;
+  pointer-events: none !important;
+  transition: opacity 180ms ease, transform 180ms ease !important;
+  z-index: 9999 !important;
+}
+
+/* Inline (always visible) layout for filters when placed above the list */
+.recipes-container .filters-panel.inline {
+  position: static !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 20px 0 !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+.recipes-container .filters-panel[aria-hidden="false"], .recipes-container .filters-panel.open {
+  opacity: 1 !important;
+  transform: translateX(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.filters-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+.filters-row input[type="text"], .filters-row input[type="number"], .filters-row select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e9edf8;
+  background: linear-gradient(180deg,#ffffff,#fbfbff);
+  color: var(--color-text-primary);
+  min-width: 140px;
+  box-shadow: 0 6px 14px rgba(79,111,224,0.04);
+  transition: box-shadow 160ms ease, transform 120ms ease, border-color 120ms ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* make the select visually richer */
+.filters-row select {
+  background: linear-gradient(180deg,#ffffff,#fbfbff);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e9edf8;
+  color: var(--color-text-primary);
+}
+.filters-row select:hover { box-shadow: 0 8px 20px rgba(79,111,224,0.06); }
+.filters-row select:focus { box-shadow: 0 10px 28px rgba(79,111,224,0.12); }
+
+/* style the options list when possible (browser dependent) */
+.filters-row select option { padding: 8px; }
+
+/* make label captions prettier */
+.filters-row label { font-weight: 600; color: #2f3b63; }
+
+/* nicer focus state shared with search block */
+.filters-row input[type="text"]:focus,
+.filters-row input[type="number"]:focus,
+.filters-row select:focus {
+  outline: none;
+  box-shadow: 0 8px 20px rgba(79,111,224,0.12);
+  border-color: rgba(79,111,224,0.5);
+  transform: translateY(-1px);
+}
+
+/* custom arrow for selects to match style */
+.filters-row select {
+  background-image: linear-gradient(45deg, transparent 50%, #8b9fc4 50%), linear-gradient(135deg, #8b9fc4 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+/* make labels subtler and spacing consistent */
+.filters-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #4b5563;
+  gap: 6px;
+}
+
+/* ensure actions and inputs align nicely; search-block keeps prominence */
+.filters-row > label,
+.filters-row > .search-block { display: flex; flex-direction: column; }
+.filters-row > label input,
+.filters-row > label select { width: 100%; }
+
+/* unified control class used by search and the other filters */
+.filter-control {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e9edf8;
+  background: linear-gradient(180deg,#ffffff,#fbfbff);
+  color: var(--color-text-primary);
+  box-shadow: 0 6px 14px rgba(79,111,224,0.04);
+  transition: box-shadow 160ms ease, transform 120ms ease, border-color 120ms ease;
+  font-size: 15px;
+  width: 100%;
+}
+
+.filter-control:focus { outline: none; box-shadow: 0 8px 20px rgba(79,111,224,0.12); border-color: rgba(79,111,224,0.5); }
+
+/* reduce select arrow overlap (works together with previous select rule) */
+.filter-control[role="combobox"], .filter-control.select { padding-right: 36px; }
+
+/* Search block: friendly, rounded input with integrated icon */
+.search-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #ffffff, #fbfbff);
+  border: 1px solid #e9edf8;
+  box-shadow: 0 6px 18px rgba(79, 111, 224, 0.06);
+  padding: 6px 8px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+.search-block .search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(139,159,196,0.08);
+  color: #516a9a;
+  font-size: 14px;
+}
+.search-block .search-icon i { font-size: 14px; }
+.search-input {
+  border: none;
+  outline: none;
+  padding: 10px 8px;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: transparent;
+  width: 100%;
+}
+.search-input::placeholder { color: #9aa6d0; }
+.search-input:focus {
+  box-shadow: none;
+}
+
+/* Make filters row wrap nicely on small widths and ensure search block keeps prominence */
+.filters-row { align-items: center; }
+.filters-row > .search-block { grid-column: span 2; }
+.filters-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #4b5563;
+}
+.filters-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Botones de Filtrar / Limpiar dentro del panel de filtros */
+.filters-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 120ms ease;
+}
+
+.filters-actions .btn:focus,
+.filters-actions .btn:active {
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Primary (Filtrar) */
+.filters-actions .btn-primary {
+  background: linear-gradient(135deg, #6f8be6 0%, #4f6fe0 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(79, 111, 224, 0.16);
+}
+.filters-actions .btn-primary:hover {
+  background: linear-gradient(135deg, #5476df 0%, #3b5ad1 100%);
+}
+
+/* Secondary (Limpiar) */
+.filters-actions .btn-secondary {
+  background: transparent;
+  color: #374151;
+  border: 1px solid #e6e9f2;
+  box-shadow: none;
+}
+.filters-actions .btn-secondary:hover {
+  background: #f7f9ff;
+}
+
+@media (max-width: 480px) {
+  .filters-actions { flex-direction: column; gap: 8px; }
+  .filters-actions .btn { width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .filters-row { flex-direction: column; align-items: stretch; }
+  .filters-actions { justify-content: center; margin-left: 0; }
+  .filters-toggle-btn { width: 44px; height: 44px; }
+  .recipes-container .filters-panel { position: static !important; transform: none !important; opacity: 1 !important; pointer-events: auto !important; width: 100% !important; }
+  .filters-row > .search-block { max-width: 100%; }
+}

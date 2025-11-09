@@ -1,0 +1,106 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Recetas Guardadas -
+RecetaAI{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/saved-recipes.css' %}?v=1.0" />
+{% endblock %} {% block content %}
+
+<div class="saved-recipes-container">
+  <div class="page-header">
+    <h1>Recetas Guardadas</h1>
+    <p class="subtitle">Accede a tus recetas favoritas y historial de IA</p>
+  </div>
+
+  <div class="saved-recipes-grid">
+    <!-- Panel izquierdo: Recetas Favoritas -->
+    <div class="favorites-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <i class="far fa-star"></i>
+          <h2>Recetas Favoritas</h2>
+          
+        </div>
+        <div class="search-field">
+            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+            <input id="favSearch" type="text" class="search-input" placeholder="Buscar por nombre..." aria-label="Buscar recetas por nombre" />
+          </div>
+        <h1></h1>
+        <div class="favorites-list">
+          {% for recipe in favorite_recipes %}
+          
+
+          <a
+            {% if recipe.is_generated %} href="{% url 'core:recipe_generated_detail' recipe.id %}"
+            {% else %} href="{% url 'core:recipe_detail' recipe.id %}" {% endif %}
+            class="favorite-card"
+          >
+            {% if recipe.image %}
+            <img src="/media/source/{{ recipe.name }}.jpg" alt="{{ recipe.name }}"
+              class="favorite-image"
+            />
+            {% else %}
+            <div class="favorite-image ia-placeholder" role="img" aria-label="Receta generada por IA">
+              <span class="ia-text">IA</span>
+            </div>
+            {% endif %}
+            <div class="favorite-info">
+              <h3>{{ recipe.name }}</h3>
+              <div class="favorite-meta">
+                <span class="meta-item">
+                  <i class="far fa-clock"></i>
+                  {{ recipe.time }} min
+                </span>
+                <span class="meta-item">
+                  <i class="fas fa-user"></i>
+                  {{ recipe.portions }}
+                </span>
+              </div>
+              <span class="difficulty-badge">{{ recipe.difficulty }}</span>
+            </div>
+            {% if recipe.is_generated %}
+            <div class="ia-badge" title="Receta generada por IA">
+              <i class="fas fa-robot" aria-hidden="true"></i>
+              <span class="sr-only">Receta generada por IA</span>
+            </div>
+            {% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel derecho: Historial de IA -->
+    <div class="history-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <i class="fas fa-magic"></i>
+          <h2>Historial de IA</h2>
+        </div>
+
+        <div class="history-list">
+          {% for item in ai_history %}
+          <div class="history-card">
+            <div class="history-header">
+              <h3>{{ item.name }}</h3>
+            </div>
+            <div class="history-meta">
+              <span class="meta-item">
+                <i class="far fa-clock"></i>
+                {{ item.time }} min
+              </span>
+              <span class="meta-item">
+                <i class="fas fa-user"></i>
+                {{ item.portions }} porciones
+              </span>
+            </div>
+
+            <a class="btn btn-view" href="{% url 'core:recipe_generated_detail' item.id %}">Ver receta</a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script src="{% static 'js/saved-recipes.js' %}?v=1.0"></script>
+{% endblock %}

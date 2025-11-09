@@ -1,0 +1,143 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Reconocimiento de
+Ingredientes - RecetaAI{% endblock %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{% static 'css/ingredient-recognition.css' %}?v=6.0"
+/>
+{% endblock %} {% block content %}
+
+<div class="ingredient-recognition-container">
+  <div class="page-header">
+    <h1>Módulo de Reconocimiento de Ingredientes y Estado</h1>
+    <p class="subtitle">
+      Analiza el estado de frescura de tus ingredientes con IA
+    </p>
+  </div>
+  <!-- Pantalla de carga de imagen -->
+  <div class="scanner-section" style="margin-top:18px">
+      <div class="scanner-card">
+            <!-- Botón Limpiar todo en la esquina superior derecha -->
+            <button id="clearAllBtn" class="btn btn-outline-secondary clear-all-btn">
+              <i class="fas fa-trash-alt"></i>
+              Limpiar todo
+            </button>
+        <div class="scanner-card-inner">
+        <div class="scanner-icon">
+          <i class="fas fa-camera"></i>
+        </div>
+        <h2>Escanea tus ingredientes</h2>
+        <p class="scanner-description">
+          Usa la cámara para detectar ingredientes en tiempo real. Los
+          resultados aparecerán abajo.
+        </p>
+
+        <div class="scanner-actions">
+          <!-- Nuevo componente ScanActions: dos grupos de botones -->
+          <div class="scan-actions-component" role="group" aria-label="Acciones de escaneo">
+            <!-- Grupo A: Cámara -->
+            <div class="scan-group" role="group" aria-label="Cámara">
+              <button id="startScannerBtn" class="scan-btn scan-btn--primary" aria-label="Iniciar cámara" title="Escanear">
+                <i class="fas fa-camera"></i>
+                <span>Escanear</span>
+              </button>
+
+              <button id="stopScannerBtn" class="scan-btn scan-btn--secondary" aria-label="Detener cámara" title="Detener" disabled>
+                <i class="fas fa-stop"></i>
+                <span>Detener</span>
+              </button>
+            </div>
+
+            <!-- Grupo B: Subida de imagen -->
+            <div class="scan-group" role="group" aria-label="Subida de imagen">
+              <button id="uploadImageBtn" class="scan-btn scan-btn--secondary" aria-label="Subir imagen" title="Subir imagen">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Subir imagen</span>
+              </button>
+
+              <button id="uploadClearBtn" class="scan-btn scan-btn--destructive" aria-label="Limpiar imagen" title="Limpiar imagen" disabled>
+                <i class="fas fa-trash-alt"></i>
+                <span>Limpiar imagen</span>
+              </button>
+
+              <input id="imageUploadInput" type="file" accept="image/*" style="display:none" />
+            </div>
+          </div>
+        </div> <!-- /.scanner-card-inner -->
+        <div class="scanner-status" style="margin-top:8px">
+          <span id="scannerStatus" class="badge badge-muted">Detenido</span>
+          <small id="scannerLastUpdate" style="margin-left:12px;color:#6b7280">Última actualización: —</small>
+        </div>
+
+        <!-- Video preview + snapshots (hidden inicialmente) -->
+        <div class="camera-preview" style="margin-top:12px; display:none">
+          <video id="cameraVideo" autoplay playsinline class="media-frame"></video>
+          <canvas id="cameraCanvas" style="display:none"></canvas>
+           <!-- Preview para la imagen subida -->
+          <div id="uploadPreviewWrap" style="margin-top:8px; display:none; text-align:center;">
+            <img id="uploadPreview" alt="Preview" class="media-frame" />
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <!-- Results: ingredientes detectados + recetas -->
+  <div class="results-section" style="margin-top:18px">
+    <div class="left-panel">
+      <div class="ingredients-card">
+        <h3>Ingredientes detectados</h3>
+<div class="ingredient-actions" style="margin-bottom: 10px;">
+  <button id="addIngredientBtn" class="btn btn-success btn-sm" style="margin-right:6px;">
+    <i class="fas fa-plus"></i> Añadir ingrediente
+  </button>
+  <button id="removeIngredientBtn" class="btn btn-danger btn-sm">
+    <i class="fas fa-minus"></i> Eliminar ingrediente
+  </button>
+</div>
+
+<!-- Contenedor oculto del autocomplete -->
+<div id="addIngredientBox" class="autocomplete-box" style="display:none; margin-bottom:10px;">
+  <input type="text" id="ingredientSearchInput" placeholder="Escribe un ingrediente..." class="form-control" style="width:100%; padding:6px;" />
+  <div id="ingredientSuggestions" class="suggestions-list" style="border:1px solid #ddd; border-radius:4px; margin-top:4px; max-height:120px; overflow-y:auto;"></div>
+</div>
+
+        <!-- Contenedor que JS rellenará -->
+        <div id="detectedIngredientsList" class="ingredients-list"></div>
+
+        <!-- Scripts -->
+        
+      </div>
+
+    </div>
+
+    <div class="center-panel">
+      <div class="matching-recipes-card">
+        <h3>Recetas Coincidentes</h3>
+        <div class="recipes-list">
+          <!-- llenado dinámico por JS -->
+          <div id="matchingRecipesList">
+            <p>Cargando recetas...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="ai-generate-card" id="aiGenerateCard">
+        <h3>Generar con IA</h3>
+        <div class="ai-icon">
+          <i class="fas fa-magic"></i>
+        </div>
+        <div id="generatedRecipesList" class="recipes-list generated-list"></div>
+        <p class="ai-description">Genera una receta personalizada usando los ingredientes detectados</p>
+        <button class="btn btn-ai" id="generateRecipeBtn">
+          <i class="fas fa-magic"></i>
+          Generar receta con IA
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block extra_js %}
+<script src="{% static 'js/ingredient-recognition.js' %}?v=3.0"></script>
+{% endblock %}
